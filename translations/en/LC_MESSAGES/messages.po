@@ -19,22 +19,20 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 #: app.py:606
-#, fuzzy
 msgid "Code d'invitation invalide."
-msgstr "No active invitation "
+msgstr "Invalid invitation code."
 
 #: app.py:612
-#, fuzzy
 msgid "Ce code d'invitation a expiré."
-msgstr "No active invitation "
+msgstr "This invitation code has expired."
 
 #: app.py:618
 msgid "Vous êtes déjà autorisé. Envoyez-moi une photo !"
-msgstr ""
+msgstr "You are already authorized. Send me a photo!"
 
 #: app.py:620
 msgid "Ce code d'invitation a déjà été utilisé."
-msgstr ""
+msgstr "This invitation code has already been used."
 
 #: app.py:631
 #, python-format
@@ -42,6 +40,7 @@ msgid ""
 "Félicitations %(name)s ! Vous pouvez maintenant envoyer des cartes "
 "postales au cadre."
 msgstr ""
+"Congratulations %(name)s! You can now send postcards to the frame."
 
 #: app.py:659
 #, python-format
@@ -3219,3 +3218,75 @@ msgstr ""
 #~ "Language\n"
 #~ "                            voice control"
 
+
+#: templates/configure.html.jinja:1128
+msgid "Affichage des photos Telegram"
+msgstr "Telegram photo display"
+
+#: templates/configure.html.jinja:1130
+msgid "Choisissez si les photos reçues par Telegram doivent être affichées par défaut dans un cadre carte postale (lettre avec timbre) ou en plein écran comme des photos classiques."
+msgstr "Choose whether photos received via Telegram are displayed by default in a postcard frame (letter with stamp) or fullscreen like standard photos."
+
+#: templates/configure.html.jinja:1135
+msgid "Afficher les photos Telegram en carte postale (cadre lettre avec timbre)"
+msgstr "Display Telegram photos as postcards (letter frame with stamp)"
+
+#: app.py:559
+msgid "De %(name)s : %(caption)s"
+msgstr "From %(name)s: %(caption)s"
+
+#: app.py:561
+msgid "De %(name)s"
+msgstr "From %(name)s"
+
+#: utils/telegram_bot.py:109
+msgid ""
+"👋 Bonjour %(name)s !\n\n"
+"Je suis le bot du cadre photo Pimmich. Voici comment m'utiliser :\n\n"
+"1️⃣ *Envoyez-moi une photo* pour l'afficher sur le cadre.\n"
+"2️⃣ *Ajoutez une légende* à votre photo pour qu'elle s'affiche en dessous.\n\n"
+"C'est tout ! Vos souvenirs apparaîtront comme par magie. ✨"
+msgstr ""
+"👋 Hello %(name)s!\n\n"
+"I am the Pimmich photo frame bot. Here is how to use me:\n\n"
+"1️⃣ *Send me a photo* to display it on the frame.\n"
+"2️⃣ *Add a caption* to your photo so it appears underneath.\n\n"
+"That's it! Your memories will appear like magic. ✨"
+
+#: utils/telegram_bot.py:121
+msgid ""
+"🚫 Bonjour ! Pour envoyer des photos, vous avez besoin d'un code d'invitation.\n\n"
+"Veuillez demander le code à l'administrateur du cadre et envoyez-le moi directement, "
+"ou utilisez le lien d'invitation."
+msgstr ""
+"🚫 Hello! To send photos, you need an invitation code.\n\n"
+"Please ask the frame administrator for the code and send it to me directly, "
+"or use the invitation link."
+
+#: utils/telegram_bot.py:134
+msgid "🚫 Désolé, vous n'êtes pas autorisé à envoyer de photos."
+msgstr "🚫 Sorry, you are not authorized to send photos."
+
+#: utils/telegram_bot.py:138
+msgid "📬 Photo bien reçue ! Traitement en cours..."
+msgstr "📬 Photo received! Processing..."
+
+#: utils/telegram_bot.py:156
+msgid "✅ Votre photo a été ajoutée au cadre !"
+msgstr "✅ Your photo has been added to the frame!"
+
+#: utils/telegram_bot.py:159
+msgid "❌ Oups, une erreur est survenue lors du traitement de votre photo. L'administrateur a été notifié."
+msgstr "❌ Oops, an error occurred while processing your photo. The administrator has been notified."
+
+#: utils/telegram_bot.py:168
+msgid "📷 Pour ajouter une photo, il suffit de me l'envoyer directement ! Vous pouvez y ajouter une légende."
+msgstr "📷 To add a photo, simply send it directly to me! You can also include a caption."
+
+#: utils/telegram_bot.py:178
+msgid "🤔 Je ne sais pas quoi faire avec ça. Essayez de m'envoyer une photo !"
+msgstr "🤔 I don't know what to do with that. Try sending me a photo!"
+
+#: utils/telegram_bot.py:180
+msgid "🚫 Pour commencer, veuillez m'envoyer votre code d'invitation."
+msgstr "🚫 To get started, please send me your invitation code."

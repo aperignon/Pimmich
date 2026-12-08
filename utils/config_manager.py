@@ -6,12 +6,17 @@ CONFIG_PATH = os.path.join(os.path.dirname(__file__), '..', 'config', 'config.js
 def create_default_config():
     """Crée et retourne un dictionnaire de configuration par défaut. Source unique de vérité."""
     return {
+        "language": "fr",
         "level_log": "INFO",
         "display_duration": 10,
         "active_start": "07:00",
         "active_end": "22:00",
         "immich_url": "",
-        "immich_token": "",
+
+
+
+
+        
         "album_name": "",
         "display_width": 1920,
         "display_height": 1080,
@@ -111,6 +116,7 @@ def create_default_config():
         
         # --- Telegram notification in overlay --- 
         "display_telegram_notification_overlay": True,
+        "telegram_postcard_enabled": True,
         "anniversary_boost_enabled": True,
         "anniversary_boost_factor": 2
     }

@@ -158,21 +158,37 @@ app.config['MAX_CONTENT_LENGTH'] = 32 * 1024 * 1024
 
 def get_locale():
     # Vérifier si nous sommes dans un contexte de requête (HTTP)
-    # Si appelé depuis un thread en arrière-plan (worker), on retourne la langue par défaut
+    # Si appelé depuis un thread en arrière-plan (worker), on utilise la langue configurée de l'app
     from flask import has_request_context
     if not has_request_context():
+        config = load_config()
+        configured_lang = config.get('language')
+        if configured_lang and configured_lang in app.config['LANGUAGES']:
+            return configured_lang
         return app.config.get('BABEL_DEFAULT_LOCALE', 'fr')
 
     # 1. Si un argument 'lang' est passé dans l'URL
     lang = request.args.get('lang')
     if lang and lang in app.config['LANGUAGES']:
         session['lang'] = lang
+        try:
+            config = load_config()
+            if config.get('language') != lang:
+                config['language'] = lang
+                save_config(config)
+        except Exception as e:
+            logger.warning(f"Impossible de sauvegarder la langue '{lang}' dans config.json : {e}")
         return lang
     # 2. Si l'utilisateur a une langue définie dans sa session
     if 'lang' in session and session['lang'] in app.config['LANGUAGES']:
         return session['lang']
-    # 3. Depuis l'en-tête 'Accept-Language' du navigateur
-    return request.accept_languages.best_match(list(app.config['LANGUAGES'].keys()))
+    # 3. Langue sauvegardée dans la configuration de l'application
+    config = load_config()
+    configured_lang = config.get('language')
+    if configured_lang and configured_lang in app.config['LANGUAGES']:
+        return configured_lang
+    # 4. Depuis l'en-tête 'Accept-Language' du navigateur
+    return request.accept_languages.best_match(list(app.config['LANGUAGES'].keys())) or app.config.get('BABEL_DEFAULT_LOCALE', 'fr')
 
 # --- Configuration de Babel (i18n) ---
 app.config['LANGUAGES'] = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'de': 'Deutsch', 'ja': '日本語'}
@@ -546,9 +562,9 @@ def handle_new_telegram_photo(temp_photo_path_str, caption, user_name=None):
             if user_name:
                 # Si une légende existe déjà, ajouter le nom avant. Sinon, utiliser juste le nom.
                 if caption:
-                    final_caption = f"De {user_name} : {caption}"
+                    final_caption = _("De %(name)s : %(caption)s", name=user_name, caption=caption)
                 else:
-                    final_caption = f"De {user_name}"
+                    final_caption = _("De %(name)s", name=user_name)
 
             temp_photo_path = Path(temp_photo_path_str)
             
@@ -581,9 +597,10 @@ def handle_new_telegram_photo(temp_photo_path_str, caption, user_name=None):
                 save_text_states(text_states)
                 add_text_to_image(str(prepared_photo_path), final_caption)
 
-            # Créer un fichier "drapeau" pour notifier le diaporama et y écrire le chemin de la nouvelle carte postale
+            # Créer un fichier "drapeau" pour notifier le diaporama et y écrire le chemin de la nouvelle carte postale (ou photo standard selon la config)
             postcard_path = prepared_dir / f"{new_filename_base}_postcard.jpg"
-            path_to_write = str(postcard_path) if postcard_path.exists() else str(prepared_photo_path)
+            use_postcard = config.get("telegram_postcard_enabled", True)
+            path_to_write = str(postcard_path) if (use_postcard and postcard_path.exists()) else str(prepared_photo_path)
 
             try:
                 with open(NEW_POSTCARD_FLAG_PATH, 'w') as f:
@@ -605,35 +622,36 @@ def handle_new_telegram_photo(temp_photo_path_str, caption, user_name=None):
 
 def validate_telegram_invitation(code, user_id, user_name):
     """Valide un code d'invitation, et si valide, ajoute l'utilisateur à la config."""
-    invitations = load_invitations()
-    
-    if code not in invitations:
-        return {"success": False, "message": _("Code d'invitation invalide.")}
+    with app.app_context():
+        invitations = load_invitations()
+        
+        if code not in invitations:
+            return {"success": False, "message": _("Code d'invitation invalide.")}
 
-    invitation = invitations[code]
-    
-    # Vérifier si le code est expiré
-    if datetime.fromisoformat(invitation['expires_at']) < datetime.now():
-        return {"success": False, "message": _("Ce code d'invitation a expiré.")}
+        invitation = invitations[code]
+        
+        # Vérifier si le code est expiré
+        if datetime.fromisoformat(invitation['expires_at']) < datetime.now():
+            return {"success": False, "message": _("Ce code d'invitation a expiré.")}
 
-    # Vérifier si le code a déjà été utilisé
-    if invitation.get('used_by_user_id'):
-        # Si c'est le même utilisateur qui réutilise le code, on l'autorise
-        if invitation['used_by_user_id'] == user_id:
-            return {"success": True, "message": _("Vous êtes déjà autorisé. Envoyez-moi une photo !")}
-        else:
-            return {"success": False, "message": _("Ce code d'invitation a déjà été utilisé.")}
+        # Vérifier si le code a déjà été utilisé
+        if invitation.get('used_by_user_id'):
+            # Si c'est le même utilisateur qui réutilise le code, on l'autorise
+            if invitation['used_by_user_id'] == user_id:
+                return {"success": True, "message": _("Vous êtes déjà autorisé. Envoyez-moi une photo !")}
+            else:
+                return {"success": False, "message": _("Ce code d'invitation a déjà été utilisé.")}
 
-    # Si le code est valide et non utilisé, on ajoute l'utilisateur à la liste des invités
-    add_telegram_guest_user(user_id, invitation['guest_name'])
+        # Si le code est valide et non utilisé, on ajoute l'utilisateur à la liste des invités
+        add_telegram_guest_user(user_id, invitation['guest_name'])
 
-    # Marquer l'invitation comme utilisée
-    invitation['used_by_user_id'] = user_id
-    invitation['used_by_user_name'] = user_name
-    invitation['used_at'] = datetime.now().isoformat()
-    save_invitations(invitations)
+        # Marquer l'invitation comme utilisée
+        invitation['used_by_user_id'] = user_id
+        invitation['used_by_user_name'] = user_name
+        invitation['used_at'] = datetime.now().isoformat()
+        save_invitations(invitations)
 
-    return {"success": True, "message": _("Félicitations %(name)s ! Vous pouvez maintenant envoyer des cartes postales au cadre.", name=invitation['guest_name'])}
+        return {"success": True, "message": _("Félicitations %(name)s ! Vous pouvez maintenant envoyer des cartes postales au cadre.", name=invitation['guest_name'])}
 
 @app.route('/api/telegram/invitations/<code>/revoke', methods=['POST'])
 @login_required
@@ -1046,6 +1064,7 @@ def configure():
         config["telegram_boost_enabled"] = 'telegram_boost_enabled' in request.form
         config["anniversary_boost_enabled"] = 'anniversary_boost_enabled' in request.form
         config["display_telegram_notification_overlay"] = "display_telegram_notification_overlay" in request.form
+        config["telegram_postcard_enabled"] = "telegram_postcard_enabled" in request.form
         # Traitement des checkboxes
         config["show_clock"] = 'show_clock' in request.form
         config["immich_auto_update"] = 'immich_auto_update' in request.form

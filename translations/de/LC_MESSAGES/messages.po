@@ -19,22 +19,20 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 #: app.py:606
-#, fuzzy
 msgid "Code d'invitation invalide."
-msgstr "Keine aktive Einladung."
+msgstr "Ungültiger Einladungscode."
 
 #: app.py:612
-#, fuzzy
 msgid "Ce code d'invitation a expiré."
-msgstr "Keine aktive Einladung."
+msgstr "Dieser Einladungscode ist abgelaufen."
 
 #: app.py:618
 msgid "Vous êtes déjà autorisé. Envoyez-moi une photo !"
-msgstr ""
+msgstr "Du bist bereits berechtigt. Sende mir ein Foto!"
 
 #: app.py:620
 msgid "Ce code d'invitation a déjà été utilisé."
-msgstr ""
+msgstr "Dieser Einladungscode wurde bereits verwendet."
 
 #: app.py:631
 #, python-format
@@ -42,6 +40,7 @@ msgid ""
 "Félicitations %(name)s ! Vous pouvez maintenant envoyer des cartes "
 "postales au cadre."
 msgstr ""
+"Herzlichen Glückwunsch %(name)s! Du kannst jetzt Postkarten an den Rahmen senden."
 
 #: app.py:659
 #, python-format
@@ -2901,3 +2900,75 @@ msgstr ""
 #~ "Sprache\n"
 #~ "                            Sprachsteuerung"
 
+
+#: templates/configure.html.jinja:1128
+msgid "Affichage des photos Telegram"
+msgstr "Anzeige von Telegram-Fotos"
+
+#: templates/configure.html.jinja:1130
+msgid "Choisissez si les photos reçues par Telegram doivent être affichées par défaut dans un cadre carte postale (lettre avec timbre) ou en plein écran comme des photos classiques."
+msgstr "Wählen Sie aus, ob per Telegram empfangene Fotos standardmäßig im Postkarten- bzw. Briefrahmen (mit Briefmarke) oder im Vollbildmodus wie normale Fotos angezeigt werden sollen."
+
+#: templates/configure.html.jinja:1135
+msgid "Afficher les photos Telegram en carte postale (cadre lettre avec timbre)"
+msgstr "Telegram-Fotos als Postkarte anzeigen (Briefrahmen mit Briefmarke)"
+
+#: app.py:559
+msgid "De %(name)s : %(caption)s"
+msgstr "Von %(name)s: %(caption)s"
+
+#: app.py:561
+msgid "De %(name)s"
+msgstr "Von %(name)s"
+
+#: utils/telegram_bot.py:109
+msgid ""
+"👋 Bonjour %(name)s !\n\n"
+"Je suis le bot du cadre photo Pimmich. Voici comment m'utiliser :\n\n"
+"1️⃣ *Envoyez-moi une photo* pour l'afficher sur le cadre.\n"
+"2️⃣ *Ajoutez une légende* à votre photo pour qu'elle s'affiche en dessous.\n\n"
+"C'est tout ! Vos souvenirs apparaîtront comme par magie. ✨"
+msgstr ""
+"👋 Hallo %(name)s!\n\n"
+"Ich bin der Bot des Pimmich-Fotorahmens. So kannst du mich verwenden:\n\n"
+"1️⃣ *Sende mir ein Foto*, um es auf dem Rahmen anzuzeigen.\n"
+"2️⃣ *Füge eine Bildunterschrift hinzu*, damit sie unter dem Foto angezeigt wird.\n\n"
+"Das war's! Deine Erinnerungen erscheinen wie von Zauberhand. ✨"
+
+#: utils/telegram_bot.py:121
+msgid ""
+"🚫 Bonjour ! Pour envoyer des photos, vous avez besoin d'un code d'invitation.\n\n"
+"Veuillez demander le code à l'administrateur du cadre et envoyez-le moi directement, "
+"ou utilisez le lien d'invitation."
+msgstr ""
+"🚫 Hallo! Um Fotos zu senden, benötigst du einen Einladungscode.\n\n"
+"Bitte frage den Administrator des Rahmens nach dem Code und sende ihn mir direkt, "
+"oder nutze den Einladungslink."
+
+#: utils/telegram_bot.py:134
+msgid "🚫 Désolé, vous n'êtes pas autorisé à envoyer de photos."
+msgstr "🚫 Entschuldigung, du bist nicht berechtigt, Fotos zu senden."
+
+#: utils/telegram_bot.py:138
+msgid "📬 Photo bien reçue ! Traitement en cours..."
+msgstr "📬 Foto erhalten! Wird verarbeitet..."
+
+#: utils/telegram_bot.py:156
+msgid "✅ Votre photo a été ajoutée au cadre !"
+msgstr "✅ Dein Foto wurde zum Rahmen hinzugefügt!"
+
+#: utils/telegram_bot.py:159
+msgid "❌ Oups, une erreur est survenue lors du traitement de votre photo. L'administrateur a été notifié."
+msgstr "❌ Hoppla, bei der Verarbeitung deines Fotos ist ein Fehler aufgetreten. Der Administrator wurde benachrichtigt."
+
+#: utils/telegram_bot.py:168
+msgid "📷 Pour ajouter une photo, il suffit de me l'envoyer directement ! Vous pouvez y ajouter une légende."
+msgstr "📷 Um ein Foto hinzuzufügen, sende es mir einfach direkt! Du kannst auch eine Bildunterschrift hinzufügen."
+
+#: utils/telegram_bot.py:178
+msgid "🤔 Je ne sais pas quoi faire avec ça. Essayez de m'envoyer une photo !"
+msgstr "🤔 Damit weiß ich leider nichts anzufangen. Versuche, mir ein Foto zu senden!"
+
+#: utils/telegram_bot.py:180
+msgid "🚫 Pour commencer, veuillez m'envoyer votre code d'invitation."
+msgstr "🚫 Bitte sende mir zuerst deinen Einladungscode."

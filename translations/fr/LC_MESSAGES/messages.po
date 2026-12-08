@@ -3485,3 +3485,75 @@ msgstr ""
 #~ "                    photos d'une playlist."
 #~ msgstr ""
 
+
+#: templates/configure.html.jinja:1128
+msgid "Affichage des photos Telegram"
+msgstr "Affichage des photos Telegram"
+
+#: templates/configure.html.jinja:1130
+msgid "Choisissez si les photos reçues par Telegram doivent être affichées par défaut dans un cadre carte postale (lettre avec timbre) ou en plein écran comme des photos classiques."
+msgstr "Choisissez si les photos reçues par Telegram doivent être affichées par défaut dans un cadre carte postale (lettre avec timbre) ou en plein écran comme des photos classiques."
+
+#: templates/configure.html.jinja:1135
+msgid "Afficher les photos Telegram en carte postale (cadre lettre avec timbre)"
+msgstr "Afficher les photos Telegram en carte postale (cadre lettre avec timbre)"
+
+#: app.py:559
+msgid "De %(name)s : %(caption)s"
+msgstr "De %(name)s : %(caption)s"
+
+#: app.py:561
+msgid "De %(name)s"
+msgstr "De %(name)s"
+
+#: utils/telegram_bot.py:109
+msgid ""
+"👋 Bonjour %(name)s !\n\n"
+"Je suis le bot du cadre photo Pimmich. Voici comment m'utiliser :\n\n"
+"1️⃣ *Envoyez-moi une photo* pour l'afficher sur le cadre.\n"
+"2️⃣ *Ajoutez une légende* à votre photo pour qu'elle s'affiche en dessous.\n\n"
+"C'est tout ! Vos souvenirs apparaîtront comme par magie. ✨"
+msgstr ""
+"👋 Bonjour %(name)s !\n\n"
+"Je suis le bot du cadre photo Pimmich. Voici comment m'utiliser :\n\n"
+"1️⃣ *Envoyez-moi une photo* pour l'afficher sur le cadre.\n"
+"2️⃣ *Ajoutez une légende* à votre photo pour qu'elle s'affiche en dessous.\n\n"
+"C'est tout ! Vos souvenirs apparaîtront comme par magie. ✨"
+
+#: utils/telegram_bot.py:121
+msgid ""
+"🚫 Bonjour ! Pour envoyer des photos, vous avez besoin d'un code d'invitation.\n\n"
+"Veuillez demander le code à l'administrateur du cadre et envoyez-le moi directement, "
+"ou utilisez le lien d'invitation."
+msgstr ""
+"🚫 Bonjour ! Pour envoyer des photos, vous avez besoin d'un code d'invitation.\n\n"
+"Veuillez demander le code à l'administrateur du cadre et envoyez-le moi directement, "
+"ou utilisez le lien d'invitation."
+
+#: utils/telegram_bot.py:134
+msgid "🚫 Désolé, vous n'êtes pas autorisé à envoyer de photos."
+msgstr "🚫 Désolé, vous n'êtes pas autorisé à envoyer de photos."
+
+#: utils/telegram_bot.py:138
+msgid "📬 Photo bien reçue ! Traitement en cours..."
+msgstr "📬 Photo bien reçue ! Traitement en cours..."
+
+#: utils/telegram_bot.py:156
+msgid "✅ Votre photo a été ajoutée au cadre !"
+msgstr "✅ Votre photo a été ajoutée au cadre !"
+
+#: utils/telegram_bot.py:159
+msgid "❌ Oups, une erreur est survenue lors du traitement de votre photo. L'administrateur a été notifié."
+msgstr "❌ Oups, une erreur est survenue lors du traitement de votre photo. L'administrateur a été notifié."
+
+#: utils/telegram_bot.py:168
+msgid "📷 Pour ajouter une photo, il suffit de me l'envoyer directement ! Vous pouvez y ajouter une légende."
+msgstr "📷 Pour ajouter une photo, il suffit de me l'envoyer directement ! Vous pouvez y ajouter une légende."
+
+#: utils/telegram_bot.py:178
+msgid "🤔 Je ne sais pas quoi faire avec ça. Essayez de m'envoyer une photo !"
+msgstr "🤔 Je ne sais pas quoi faire avec ça. Essayez de m'envoyer une photo !"
+
+#: utils/telegram_bot.py:180
+msgid "🚫 Pour commencer, veuillez m'envoyer votre code d'invitation."
+msgstr "🚫 Pour commencer, veuillez m'envoyer votre code d'invitation."

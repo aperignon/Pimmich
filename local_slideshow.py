@@ -747,7 +747,7 @@ def get_today_postcard_count():
     
     return count
 
-def get_path_to_display(photo_path_obj, source, filter_states):
+def get_path_to_display(photo_path_obj, source, filter_states, config=None):
     """
     Détermine le chemin de fichier correct à afficher en fonction de la source et des filtres.
     """
@@ -766,11 +766,13 @@ def get_path_to_display(photo_path_obj, source, filter_states):
         postcard_path = photo_path_obj.with_name(f"{photo_path_obj.stem}_postcard.jpg")
         if postcard_path.exists():
             path_to_display = str(postcard_path)
-    # Priorité 2: Comportement par défaut pour la source Telegram (si aucun filtre n'est actif)
+    # Priorité 2: Comportement par défaut pour la source Telegram (si aucun filtre n'est actif et option activée)
     elif source == 'telegram' and active_filter in ['none', 'original']:
-        postcard_path = photo_path_obj.with_name(f"{photo_path_obj.stem}_postcard.jpg")
-        if postcard_path.exists():
-            path_to_display = str(postcard_path)
+        telegram_postcard_enabled = config.get("telegram_postcard_enabled", True) if config else True
+        if telegram_postcard_enabled:
+            postcard_path = photo_path_obj.with_name(f"{photo_path_obj.stem}_postcard.jpg")
+            if postcard_path.exists():
+                path_to_display = str(postcard_path)
             
     return path_to_display
 
@@ -2066,7 +2068,7 @@ def start_slideshow():
                             if photo_path_obj.suffix.lower() in VIDEO_EXTENSIONS and not slideshow_video_enabled:
                                 continue
                                 
-                            path_to_display = get_path_to_display(photo_path_obj, source, filter_states)
+                            path_to_display = get_path_to_display(photo_path_obj, source, filter_states, config)
                             all_media.append(path_to_display)
                 
                 playlist = build_playlist(all_media, config, favorites)

@@ -1125,6 +1125,20 @@
 
                 <fieldset class="mt-6">
                     <legend>
+                        <h3>{{ _("Affichage des photos Telegram") }}</h3>
+                    </legend>
+                    <p class="text-sm text-gray-600 mb-3">{{ _("Choisissez si les photos reçues par Telegram doivent être affichées par défaut dans un cadre carte postale (lettre avec timbre) ou en plein écran comme des photos classiques.") }}</p>
+                    <div style="margin-top: 16px;">
+                        <label>
+                            <input type="checkbox" name="telegram_postcard_enabled" {% if
+                                config.get('telegram_postcard_enabled', True) %}checked{% endif %}>
+                            {{ _("Afficher les photos Telegram en carte postale (cadre lettre avec timbre)") }}
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="mt-6">
+                    <legend>
                         <h3>{{ _("Fréquence des Cartes Postales") }}</h3>
                     </legend>
                     <p class="text-sm text-gray-600 mb-3">{{ _("Augmentez temporairement la fréquence d'affichage des

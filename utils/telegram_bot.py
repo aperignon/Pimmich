@@ -1,10 +1,14 @@
 import logging
+import gettext
 from pathlib import Path
 from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes, CommandHandler
 from telegram import constants
 import asyncio
 import re
+from utils.config_manager import load_config
+
+TRANSLATIONS_DIR = Path(__file__).resolve().parent.parent / "translations"
 
 # Configure logging
 logging.basicConfig(
@@ -42,6 +46,35 @@ class PimmichBot:
         # A fallback for any other message type
         self.app.add_handler(MessageHandler(~filters.COMMAND & ~filters.PHOTO & ~filters.TEXT, self.unsupported_message_handler))
 
+    def _get_app_language(self):
+        """Returns the language currently configured for the Pimmich app."""
+        try:
+            config = load_config()
+            lang = config.get("language", "fr")
+            return lang if lang else "fr"
+        except Exception:
+            return "fr"
+
+    def _t(self, message, **kwargs):
+        """Translates a bot message into the app's currently configured language."""
+        lang = self._get_app_language()
+        try:
+            translation = gettext.translation(
+                "messages",
+                localedir=str(TRANSLATIONS_DIR),
+                languages=[lang],
+                fallback=True,
+            )
+            translated = translation.gettext(message)
+        except Exception:
+            translated = message
+        if kwargs:
+            try:
+                return translated % kwargs
+            except (KeyError, TypeError, ValueError):
+                return message % kwargs
+        return translated
+
     def _is_user_authorized(self, user_id):
         """Checks if a user is either an admin or an authorized guest."""
         return user_id in self.authorized_users or user_id in self.guest_users
@@ -76,18 +109,19 @@ class PimmichBot:
         # Case 2: The user is already authorized
         if self._is_user_authorized(user.id):
             display_name = self._get_user_display_name(user)
-            help_text = (
-                f"👋 Bonjour {display_name} !\n\n"
+            help_text = self._t(
+                "👋 Bonjour %(name)s !\n\n"
                 "Je suis le bot du cadre photo Pimmich. Voici comment m'utiliser :\n\n"
                 "1️⃣ *Envoyez-moi une photo* pour l'afficher sur le cadre.\n"
                 "2️⃣ *Ajoutez une légende* à votre photo pour qu'elle s'affiche en dessous.\n\n"
-                "C'est tout ! Vos souvenirs apparaîtront comme par magie. ✨"
+                "C'est tout ! Vos souvenirs apparaîtront comme par magie. ✨",
+                name=display_name
             )
             await update.message.reply_text(help_text, parse_mode=constants.ParseMode.MARKDOWN)
         # Case 3: The user is not authorized and did not provide a code
         else:
             logger.warning(f"Unauthorized user {user.id} ({user.first_name}) tried to use the bot.")
-            unauthorized_text = (
+            unauthorized_text = self._t(
                 "🚫 Bonjour ! Pour envoyer des photos, vous avez besoin d'un code d'invitation.\n\n"
                 "Veuillez demander le code à l'administrateur du cadre et envoyez-le moi directement, "
                 "ou utilisez le lien d'invitation."
@@ -100,11 +134,11 @@ class PimmichBot:
 
         if not self._is_user_authorized(user.id):
             logger.warning(f"Unauthorized user {user.id} ({user.first_name}) tried to send a photo.")
-            await update.message.reply_text("🚫 Désolé, vous n'êtes pas autorisé à envoyer de photos.")
+            await update.message.reply_text(self._t("🚫 Désolé, vous n'êtes pas autorisé à envoyer de photos."))
             return
 
         display_name = self._get_user_display_name(user)
-        await update.message.reply_text("📬 Photo bien reçue ! Traitement en cours...")
+        await update.message.reply_text(self._t("📬 Photo bien reçue ! Traitement en cours..."))
 
         try:
             photo = update.message.photo[-1]  # Highest resolution
@@ -122,10 +156,10 @@ class PimmichBot:
             loop = asyncio.get_running_loop()
             await loop.run_in_executor(None, self.photo_callback, str(temp_photo_path), caption, display_name)
 
-            await update.message.reply_text("✅ Votre photo a été ajoutée au cadre !")
+            await update.message.reply_text(self._t("✅ Votre photo a été ajoutée au cadre !"))
         except Exception as e:
             logger.error(f"Error processing photo from {user.id}: {e}", exc_info=True)
-            await update.message.reply_text(f"❌ Oups, une erreur est survenue lors du traitement de votre photo. L'administrateur a été notifié.")
+            await update.message.reply_text(self._t("❌ Oups, une erreur est survenue lors du traitement de votre photo. L'administrateur a été notifié."))
 
     async def text_message_handler(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """Handles plain text messages, checking for potential invitation codes."""
@@ -134,7 +168,7 @@ class PimmichBot:
 
         # If user is already authorized, just give a helpful message
         if self._is_user_authorized(user.id):
-            await update.message.reply_text("📷 Pour ajouter une photo, il suffit de me l'envoyer directement ! Vous pouvez y ajouter une légende.")
+            await update.message.reply_text(self._t("📷 Pour ajouter une photo, il suffit de me l'envoyer directement ! Vous pouvez y ajouter une légende."))
             return
 
         # If user is not authorized, treat the message as a potential invitation code
@@ -144,9 +178,9 @@ class PimmichBot:
         """Handles any message type that is not a command, photo, or text."""
         user = update.effective_user
         if self._is_user_authorized(user.id):
-            await update.message.reply_text("🤔 Je ne sais pas quoi faire avec ça. Essayez de m'envoyer une photo !")
+            await update.message.reply_text(self._t("🤔 Je ne sais pas quoi faire avec ça. Essayez de m'envoyer une photo !"))
         else:
-            await update.message.reply_text("🚫 Pour commencer, veuillez m'envoyer votre code d'invitation.")
+            await update.message.reply_text(self._t("🚫 Pour commencer, veuillez m'envoyer votre code d'invitation."))
 
     def run(self):
         """
